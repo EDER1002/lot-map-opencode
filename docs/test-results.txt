@@ -1,0 +1,95 @@
+
+> lot-map-opencode@0.1.0 test
+> tsc -p tsconfig.test.json && node scripts/test-marker.cjs && node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: tool lifecycle correlates separate V2 name and call events
+ok 1 - tool lifecycle correlates separate V2 name and call events
+  ---
+  duration_ms: 2.319752
+  type: 'test'
+  ...
+# Subtest: failed tool and duplicate events
+ok 2 - failed tool and duplicate events
+  ---
+  duration_ms: 0.24945
+  type: 'test'
+  ...
+# Subtest: duplicate late start never reopens completed tool
+ok 3 - duplicate late start never reopens completed tool
+  ---
+  duration_ms: 0.258096
+  type: 'test'
+  ...
+# Subtest: sessions isolated and family routes children from agents
+ok 4 - sessions isolated and family routes children from agents
+  ---
+  duration_ms: 1.840355
+  type: 'test'
+  ...
+# Subtest: custom MCP routing
+ok 5 - custom MCP routing
+  ---
+  duration_ms: 0.830034
+  type: 'test'
+  ...
+# Subtest: shell uses original command classifier without storing command
+ok 6 - shell uses original command classifier without storing command
+  ---
+  duration_ms: 6.10794
+  type: 'test'
+  ...
+# Subtest: privacy: no input output path error text or prompt in board
+ok 7 - privacy: no input output path error text or prompt in board
+  ---
+  duration_ms: 0.430908
+  type: 'test'
+  ...
+# Subtest: permission rejection
+ok 8 - permission rejection
+  ---
+  duration_ms: 0.168537
+  type: 'test'
+  ...
+# Subtest: execution interruption clears active calls
+ok 9 - execution interruption clears active calls
+  ---
+  duration_ms: 0.311389
+  type: 'test'
+  ...
+# Subtest: model and step lifecycle
+ok 10 - model and step lifecycle
+  ---
+  duration_ms: 0.451697
+  type: 'test'
+  ...
+# Subtest: listener envelope and malformed events
+ok 11 - listener envelope and malformed events
+  ---
+  duration_ms: 0.168322
+  type: 'test'
+  ...
+# Subtest: original braille and SVG engines render adapted board
+ok 12 - original braille and SVG engines render adapted board
+  ---
+  duration_ms: 4.780049
+  type: 'test'
+  ...
+# Subtest: bounded session count and entry retention
+ok 13 - bounded session count and entry retention
+  ---
+  duration_ms: 5.156741
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.728413
+
+TSX: transpilación sintáctica correcta (no typecheck del SDK).
+Instalador: prueba aislada con ejecutable simulado 2.3.0, conservación cli.json y rechazo de sobrescritura.
