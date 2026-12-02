@@ -14,5 +14,12 @@
   },
   "scripts": {
     "test": "tsc -p tsconfig.test.json && node scripts/test-marker.cjs && node --test tests/*.test.cjs"
-  }
+  },
+  "license": "MIT",
+  "author": "EDER1002 (OpenCode adaptation)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EDER1002/lot-map-opencode.git"
+  },
+  "homepage": "https://github.com/EDER1002/lot-map-opencode"
 }
