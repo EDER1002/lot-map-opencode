@@ -2,7 +2,7 @@
 
 **A live activity map alongside your OpenCode session.**
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-experimental-orange)
+![Version](https://img.shields.io/badge/version-0.1.1-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-experimental-orange)
 
 [English](#overview) · [Español](#español)
 
@@ -42,6 +42,10 @@ Restart OpenCode when it is safe to do so, open a conversation and enter:
 The map observes new events after loading; it does not reconstruct earlier activity. The compact summary is visible when the host sidebar is shown. On builds without the panel API, the plugin attempts to use a dialog instead.
 
 If automatic local discovery does not work, check OpenCode's plugin-loading errors first. As an alternative, move the plugin directory outside `plugins` and add its absolute path as one entry in the existing `plugins` list in the TUI configuration (`cli.json`). Preserve all existing entries and do not register the same plugin twice. Configuration APIs may vary by OpenCode build.
+
+## Local update v0.1.1
+
+See [changes and limitations](CHANGELOG-v0.1.1.md). New memory classification is passive; no memory service is installed or connected. Optional `memoryPaths` accepts absolute knowledge roots and `memoryToolPrefixes` accepts MCP/tool prefixes. For example, `"memoryPaths": ["/home/example/notes"], "memoryToolPrefixes": ["my-vault"]` inside plugin options. Custom roots and prefixes are displayed as generic custom memory. The local update script is for a recognized v0.1.0 installation and creates a backup outside plugin discovery.
 
 ## Configuration
 

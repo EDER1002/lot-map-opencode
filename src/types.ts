@@ -2,12 +2,15 @@ export type StationId =
   | 'you' | 'model' | 'memory' | 'files' | 'shell'
   | 'web' | 'browser' | 'agents' | 'skills' | 'hooks'
 
+export type MemoryProvider = 'graphify' | 'obsidian' | 'openviking' | 'memory' | 'rag' | 'custom'
+
 export type Status = 'run' | 'ok' | 'err' | 'block'
 
 /** One action on the map. Labels carry names and record numbers, never the text of a memory. */
 export type Entry = {
   id: string
   station: StationId
+  provider?: MemoryProvider
   label: string
   /** Where the pulse starts: the core, the agents station, or the station itself (a signal coming in). */
   from: 'core' | 'agents' | 'inbound'
@@ -30,6 +33,8 @@ export type Board = {
   entries: Entry[]
   counts: Partial<Record<StationId, number>>
   model?: string
+  executing?: boolean
+  memoryCounts?: Partial<Record<MemoryProvider, number>>
   step?: number
   /** How many of the memory station's count a hook brought unasked. */
   pushed?: number

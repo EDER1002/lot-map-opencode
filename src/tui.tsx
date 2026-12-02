@@ -1,6 +1,8 @@
 import { Plugin } from '@opencode/plugin/tui'
 import { createSignal, createMemo, createEffect, onCleanup, For, Show } from 'solid-js'
 import { Activity } from './activity'
+import { MEMORY_LABELS } from './memory'
+import type { MemoryProvider } from './types'
 import { paintBraille, nextFrameIn } from './engine/braille'
 import type { Cells } from './engine/braille'
 import { setupFrom, STATIONS } from './engine/setup'
@@ -22,8 +24,8 @@ function coloredRows(c:Cells) {
 export default Plugin.define({
   id:'lot-map.opencode',
   setup(context){
-    const activity=new Activity(), [revision,setRevision]=createSignal(0)
     const opts=context.options ?? {}
+    const activity=new Activity(opts), [revision,setRevision]=createSignal(0)
     const setup=setupFrom({language:'es',coreName:'OPENCODE',theme:'dark',background:'solid',...opts})
     const logRows=typeof opts.rows==='number'?Math.max(3,Math.min(12,Math.floor(opts.rows))):7
     const stop=context.data.listen(event=>{
@@ -64,7 +66,14 @@ export default Plugin.define({
         }}</For></box>}>
           <box flexDirection="column" backgroundColor={setup.theme==='light'?'#f5f2ea':'#0a0c11'}><For each={grid()}>{row=><text wrapMode="none"><For each={row}>{segment=><span fg={segment.fg}>{segment.text}</span>}</For></text>}</For></box>
         </Show>
-        <text fg="#9ba1ab">{describeNow(board(),setup.t)}</text>
+        <Show when={Object.keys(board().memoryCounts??{}).length>0}>
+          <text fg="#9ba1ab">MEMORIA · PROVEEDORES</text>
+          <For each={Object.keys(board().memoryCounts??{}) as MemoryProvider[]}>{provider=>{
+            const running=()=>board().entries.filter(e=>e.provider===provider&&e.status==='run').length
+            return <text fg={running()?'#62c7ba':'#9ba1ab'}>{`${running()?'●':'·'} ${MEMORY_LABELS[provider]} ${board().memoryCounts?.[provider]??0}${running()?` · ${running()} activos`:''}`}</text>
+          }}</For>
+        </Show>
+        <text fg="#9ba1ab">{board().executing&&!board().entries.some(e=>e.status==='run')?'Turno activo · esperando evento':describeNow(board(),setup.t)}</text>
         <For each={recent()}>{row=><text fg={row.entry.status==='err'||row.entry.status==='block'?'#e8654f':row.entry.status==='run'?'#f0c595':'#9ba1ab'}>{`${row.entry.status==='run'?'●':row.entry.status==='ok'?'·':'×'} ${row.entry.label}${row.times>1?` +${row.times-1}`:''}${row.entry.status==='run'?'':` · ${formatMs(row.tookMs,setup.t)}`}`}</text>}</For>
         <Show when={!board().entries.length}><text fg="#9ba1ab">Esperando actividad nueva.</text></Show>
       </box>
