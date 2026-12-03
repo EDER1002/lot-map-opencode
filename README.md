@@ -2,7 +2,7 @@
 
 **A live activity map alongside your OpenCode session.**
 
-![Version](https://img.shields.io/badge/version-0.1.1-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-experimental-orange)
+![Version](https://img.shields.io/badge/version-0.1.2-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-experimental-orange)
 
 [English](#overview) · [Español](#español)
 
@@ -11,6 +11,19 @@
 Lot Map for OpenCode is an independent, experimental port of [Lot Map for Claude Code](https://github.com/alexeyw/lot-map), created by [Aleksei Volodin (@alexeyw)](https://github.com/alexeyw). It adapts the original visualization engine to OpenCode v2 through a native terminal UI plugin.
 
 The map turns observed session events into visual activity across stations: model, memory, files, terminal, network, browser, agents, skills and hooks. A compact sidebar displays counters and recent activity; the `/lot-map` command opens the larger map. No additional MCP server or model calls are required.
+
+## OpenCode & Code Mode
+
+Version 0.1.2 recognizes memory-provider calls inside Code Mode execute operations, including dot and bracket notation.
+
+- Supports Graphify, Obsidian, OpenViking, RAG and configured memory providers.
+- Multiple calls to the same provider inside one execute count as one observed memory operation.
+- Mixed providers or unrelated tool categories retain the generic fallback classification.
+- Uses bounded lexical analysis of up to 8000 UTF-16 code units.
+- Does not execute, evaluate or retain inspected code or arguments.
+- Dynamic provider names, optional chaining and some JavaScript constructs may not be recognized.
+
+Lot Map remains a passive activity monitor. It does not install memory providers, synchronize vaults or manage their contents.
 
 ## Features
 

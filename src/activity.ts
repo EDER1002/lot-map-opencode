@@ -1,6 +1,6 @@
 import type { Board, Entry, StationId, Status, MemoryProvider } from './types'
 import { classify } from './engine/classify'
-import { memoryTool, memoryCommand, memoryPath, memorySettings, MEMORY_LABELS } from './memory'
+import { memoryTool, memoryCode, memoryCommand, memoryPath, memorySettings, MEMORY_LABELS } from './memory'
 import type { MemoryOptions } from './memory'
 import { setupFrom } from './engine/setup'
 
@@ -9,7 +9,7 @@ const obj = (x: unknown): Obj => x && typeof x === 'object' ? x as Obj : {}
 const id = (x: unknown): string => typeof x === 'string' && /^[\w.:-]{1,180}$/.test(x) ? x : ''
 const setup = setupFrom({ coreName: 'OPENCODE' })
 const empty = (): Board => ({ entries: [], counts: {}, faults: {} })
-const builtins: Record<string, StationId> = {read:'files',write:'files',edit:'files',multiedit:'files',apply_patch:'files',grep:'files',glob:'files',ls:'files',lsp:'files',bash:'shell',shell:'shell',webfetch:'web',websearch:'web',codesearch:'web',task:'agents',agent:'agents',skill:'skills',skill_search:'skills',question:'you',todowrite:'you',todoread:'you',plan_enter:'you',plan_exit:'you'}
+const builtins: Record<string, StationId> = {read:'files',write:'files',edit:'files',multiedit:'files',apply_patch:'files',grep:'files',glob:'files',ls:'files',lsp:'files',bash:'shell',shell:'shell',webfetch:'web',websearch:'web',codesearch:'web',execute:'web',task:'agents',agent:'agents',skill:'skills',skill_search:'skills',question:'you',todowrite:'you',todoread:'you',plan_enter:'you',plan_exit:'you'}
 const routes: [RegExp, StationId, string][] = [
   [/^(?:mcp__)?(?:firefox[-_]playwright|playwright|scrapling|browser[-_]use|omni[-_]browser)(?:[_.:-]|$)/i,'browser','Navegador MCP'],
   [/^(?:mcp__)?(?:omni[-_]swarm|swarm)(?:[_.:-]|$)/i,'agents','Omni Swarm'],
@@ -23,6 +23,7 @@ export function toolStation(name: unknown, input?: unknown, settings=memorySetti
   const memory=(provider:MemoryProvider)=>({station:'memory' as const,label:MEMORY_LABELS[provider],provider})
   if (Object.hasOwn(builtins,n)) {
     let station = builtins[n]!
+    if(n==='execute'){const provider=memoryCode(obj(input).code,settings);if(provider)return memory(provider)}
     if (n === 'bash' || n === 'shell') {
       const command = obj(input).command
       if (typeof command === 'string') {const provider=memoryCommand(command);if(provider)return memory(provider);station = classify('Bash',{command:command.slice(0,8000)},setup).station}
