@@ -165,3 +165,18 @@ La actividad se conserva de forma limitada en memoria. No se guardan prompts, ar
 Gracias a [@alexeyw](https://github.com/alexeyw) por crear el proyecto original y compartirlo bajo MIT. Tanto él como la comunidad están invitados a probar la adaptación, aportar ideas y contribuir mediante issues y pull requests. No se presupone su participación ni su respaldo oficial.
 
 Se conserva íntegramente la [licencia MIT original](LICENSE).
+
+
+## Memory provider compatibility (v0.1.3)
+
+Lot Map recognizes ai-memory, Graphify and Obsidian activity
+through supported Code Mode call patterns.
+
+- Correct classification of the ai-memory namespace.
+- Compatibility with Obsidian and obsidian-general namespaces.
+- Conservative handling of mixed-provider execution.
+- No evaluation of Code Mode source for classification.
+- Regression tests for supported memory providers and false positives.
+
+Lot Map visualizes memory activity. It does not install memory
+servers, store their knowledge or force models to consult them.

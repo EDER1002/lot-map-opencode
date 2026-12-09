@@ -16,6 +16,7 @@ export function memorySettings(options:MemoryOptions={}) {
 type Settings=ReturnType<typeof memorySettings>
 export function memoryTool(name:string,settings:Settings):MemoryProvider|undefined {
   const n=name.replace(/^mcp__/i,'').toLowerCase()
+  if(n==="ai-memory")return "memory"
   const qualified=n.match(/^tools\.([\w-]+)\.[\w-]+$/)
   if(qualified)return memoryTool(qualified[1]!,settings)
   for(const [re,provider] of names)if(re.test(n))return provider
