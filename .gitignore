@@ -4,3 +4,11 @@ dist/
 .env.*
 *.log
 .test-build/
+__pycache__/
+*.pyc
+lot-map-memory.json
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*

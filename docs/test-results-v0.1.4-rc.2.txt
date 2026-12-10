@@ -1,0 +1,302 @@
+RC.2 laboratory results (Node v22.16.0, TypeScript Version 5.8.3, Python Python 3.13.5)
+
+> lot-map-opencode@0.1.4-rc.2 test
+> tsc -p tsconfig.test.json && node scripts/test-marker.cjs && node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: tool lifecycle correlates separate V2 name and call events
+ok 1 - tool lifecycle correlates separate V2 name and call events
+  ---
+  duration_ms: 1.578861
+  type: 'test'
+  ...
+# Subtest: failed tool and duplicate events
+ok 2 - failed tool and duplicate events
+  ---
+  duration_ms: 0.220957
+  type: 'test'
+  ...
+# Subtest: duplicate late start never reopens completed tool
+ok 3 - duplicate late start never reopens completed tool
+  ---
+  duration_ms: 0.285141
+  type: 'test'
+  ...
+# Subtest: sessions isolated and family routes children from agents
+ok 4 - sessions isolated and family routes children from agents
+  ---
+  duration_ms: 0.346442
+  type: 'test'
+  ...
+# Subtest: custom MCP routing
+ok 5 - custom MCP routing
+  ---
+  duration_ms: 0.911185
+  type: 'test'
+  ...
+# Subtest: shell uses original command classifier without storing command
+ok 6 - shell uses original command classifier without storing command
+  ---
+  duration_ms: 3.986835
+  type: 'test'
+  ...
+# Subtest: privacy: no input output path error text or prompt in board
+ok 7 - privacy: no input output path error text or prompt in board
+  ---
+  duration_ms: 0.369155
+  type: 'test'
+  ...
+# Subtest: permission rejection
+ok 8 - permission rejection
+  ---
+  duration_ms: 0.18316
+  type: 'test'
+  ...
+# Subtest: execution interruption clears active calls
+ok 9 - execution interruption clears active calls
+  ---
+  duration_ms: 0.46036
+  type: 'test'
+  ...
+# Subtest: model and step lifecycle
+ok 10 - model and step lifecycle
+  ---
+  duration_ms: 0.368394
+  type: 'test'
+  ...
+# Subtest: listener envelope and malformed events
+ok 11 - listener envelope and malformed events
+  ---
+  duration_ms: 0.213745
+  type: 'test'
+  ...
+# Subtest: original braille and SVG engines render adapted board
+ok 12 - original braille and SVG engines render adapted board
+  ---
+  duration_ms: 4.724975
+  type: 'test'
+  ...
+# Subtest: bounded session count and entry retention
+ok 13 - bounded session count and entry retention
+  ---
+  duration_ms: 4.178108
+  type: 'test'
+  ...
+# Subtest: memory MCP names map to distinct providers
+ok 14 - memory MCP names map to distinct providers
+  ---
+  duration_ms: 1.022309
+  type: 'test'
+  ...
+# Subtest: direct memory commands and ordinary shell commands
+ok 15 - direct memory commands and ordinary shell commands
+  ---
+  duration_ms: 0.424296
+  type: 'test'
+  ...
+# Subtest: memory path recognition and custom roots respect boundaries
+ok 16 - memory path recognition and custom roots respect boundaries
+  ---
+  duration_ms: 0.645523
+  type: 'test'
+  ...
+# Subtest: custom MCP prefixes are bounded and retain only generic label
+ok 17 - custom MCP prefixes are bounded and retain only generic label
+  ---
+  duration_ms: 0.351879
+  type: 'test'
+  ...
+# Subtest: memory counters persist beyond recent log and aggregate child sessions
+ok 18 - memory counters persist beyond recent log and aggregate child sessions
+  ---
+  duration_ms: 3.8068
+  type: 'test'
+  ...
+# Subtest: execution remains active between model steps and settles on completion
+ok 19 - execution remains active between model steps and settles on completion
+  ---
+  duration_ms: 0.29074
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes dot and bracket memory calls
+ok 20 - Code Mode recognizes dot and bracket memory calls
+  ---
+  duration_ms: 1.263866
+  type: 'test'
+  ...
+# Subtest: qualified direct names and existing MCP prefixes remain compatible
+ok 21 - qualified direct names and existing MCP prefixes remain compatible
+  ---
+  duration_ms: 0.297449
+  type: 'test'
+  ...
+# Subtest: Code Mode ignores comments strings regexes and malformed or unrelated calls
+ok 22 - Code Mode ignores comments strings regexes and malformed or unrelated calls
+  ---
+  duration_ms: 0.386831
+  type: 'test'
+  ...
+# Subtest: Code Mode fails closed for mixed providers and categories
+ok 23 - Code Mode fails closed for mixed providers and categories
+  ---
+  duration_ms: 0.396024
+  type: 'test'
+  ...
+# Subtest: Code Mode rejects malformed non-string and oversized inputs
+ok 24 - Code Mode rejects malformed non-string and oversized inputs
+  ---
+  duration_ms: 0.307403
+  type: 'test'
+  ...
+# Subtest: Code Mode lifecycle counts once without evaluating or retaining code
+ok 25 - Code Mode lifecycle counts once without evaluating or retaining code
+  ---
+  duration_ms: 0.332711
+  type: 'test'
+  ...
+# Subtest: Code Mode custom providers retain only generic labels
+ok 26 - Code Mode custom providers retain only generic labels
+  ---
+  duration_ms: 0.286843
+  type: 'test'
+  ...
+# Subtest: Code Mode provider counters aggregate across child sessions
+ok 27 - Code Mode provider counters aggregate across child sessions
+  ---
+  duration_ms: 0.286463
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes ai-memory
+ok 28 - Code Mode recognizes ai-memory
+  ---
+  duration_ms: 1.620312
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes graphify
+ok 29 - Code Mode recognizes graphify
+  ---
+  duration_ms: 0.303138
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes obsidian
+ok 30 - Code Mode recognizes obsidian
+  ---
+  duration_ms: 0.218863
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes obsidian-general
+ok 31 - Code Mode recognizes obsidian-general
+  ---
+  duration_ms: 0.123873
+  type: 'test'
+  ...
+# Subtest: Does not classify quoted examples as memory activity
+ok 32 - Does not classify quoted examples as memory activity
+  ---
+  duration_ms: 0.970923
+  type: 'test'
+  ...
+# Subtest: Mixed memory providers retain conservative classification
+ok 33 - Mixed memory providers retain conservative classification
+  ---
+  duration_ms: 0.219544
+  type: 'test'
+  ...
+# Subtest: snapshot retains only whitelisted aggregate values
+ok 34 - snapshot retains only whitelisted aggregate values
+  ---
+  duration_ms: 1.511511
+  type: 'test'
+  ...
+# Subtest: malformed, negative, missing, oversized and unknown values fail closed
+ok 35 - malformed, negative, missing, oversized and unknown values fail closed
+  ---
+  duration_ms: 0.321755
+  type: 'test'
+  ...
+# Subtest: expected source errors are represented without text
+ok 36 - expected source errors are represented without text
+  ---
+  duration_ms: 0.363527
+  type: 'test'
+  ...
+# Subtest: disposed observer ignores in-flight result
+ok 37 - disposed observer ignores in-flight result
+  ---
+  duration_ms: 4.617377
+  type: 'test'
+  ...
+# Subtest: observer publishes success and stops without overlapping
+ok 38 - observer publishes success and stops without overlapping
+  ---
+  duration_ms: 1.728201
+  type: 'test'
+  ...
+# Subtest: observer handles read failure
+ok 39 - observer handles read failure
+  ---
+  duration_ms: 0.750878
+  type: 'test'
+  ...
+# Subtest: changes only compare two successful snapshots; no historical replay or duplicate increments
+ok 40 - changes only compare two successful snapshots; no historical replay or duplicate increments
+  ---
+  duration_ms: 0.347613
+  type: 'test'
+  ...
+# Subtest: separates parked claims and transversal review from scheduler initialization
+ok 41 - separates parked claims and transversal review from scheduler initialization
+  ---
+  duration_ms: 0.461872
+  type: 'test'
+  ...
+# Subtest: project pulse is bounded, positive only, and never changes session counters or feed
+ok 42 - project pulse is bounded, positive only, and never changes session counters or feed
+  ---
+  duration_ms: 0.47443
+  type: 'test'
+  ...
+# Subtest: aggregate pulse reaches actual braille renderer and obeys reduced motion
+ok 43 - aggregate pulse reaches actual braille renderer and obeys reduced motion
+  ---
+  duration_ms: 8.884937
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.057813
+
+> lot-map-opencode@0.1.4-rc.2 test:observer
+> python3 -B -m unittest discover -s tests -p test_observer.py -v
+
+test_auto_root_nested_git (test_observer.ObserverTest.test_auto_root_nested_git) ... ok
+test_auto_root_non_git (test_observer.ObserverTest.test_auto_root_non_git) ... ok
+test_cli_auto_opt_in_and_explicit_priority (test_observer.ObserverTest.test_cli_auto_opt_in_and_explicit_priority) ... ok
+test_cli_subprocess (test_observer.ObserverTest.test_cli_subprocess) ... ok
+test_invalid_configuration (test_observer.ObserverTest.test_invalid_configuration) ... ok
+test_missing_database_no_creation (test_observer.ObserverTest.test_missing_database_no_creation) ... ok
+test_missing_schema (test_observer.ObserverTest.test_missing_schema) ... ok
+test_no_content_or_mutation (test_observer.ObserverTest.test_no_content_or_mutation) ... ok
+test_parked_claim_exact_match (test_observer.ObserverTest.test_parked_claim_exact_match) ... ok
+test_query_lock (test_observer.ObserverTest.test_query_lock) ... ok
+test_repeated_snapshots_no_accumulation (test_observer.ObserverTest.test_repeated_snapshots_no_accumulation) ... ok
+test_scheduler_initialized_without_experience (test_observer.ObserverTest.test_scheduler_initialized_without_experience) ... ok
+test_scope_ambiguous (test_observer.ObserverTest.test_scope_ambiguous) ... ok
+test_scope_missing (test_observer.ObserverTest.test_scope_missing) ... ok
+test_scoped_aggregates (test_observer.ObserverTest.test_scoped_aggregates) ... ok
+test_wal_committed_changes_visible (test_observer.ObserverTest.test_wal_committed_changes_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.309s
+
+OK
+
+TSX syntax transpilation: 0 errors (not SDK typecheck).
+Updater: PASS dry run, modified code rejection, conflicting file rejection, symlink rejection, apply+backup, rollback.
+Real RC.2 OpenCode host, live scheduler and Graphify freshness monitoring: pending.

@@ -1,0 +1,784 @@
+{
+  "tables": {
+    "projects": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "repo_path",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "access_mode",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "created_by",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "identity",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "identity_source",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "profile_contribute",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "profile_consume",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "canonical_name",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "legacy_name",
+          "type": "TEXT",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_projects_coordinate_backfill",
+        "idx_projects_legacy_name",
+        "idx_projects_canonical_name",
+        "idx_projects_identity",
+        "idx_projects_workspace",
+        "sqlite_autoindex_projects_2",
+        "sqlite_autoindex_projects_1"
+      ]
+    },
+    "workspaces": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "sqlite_autoindex_workspaces_2",
+        "sqlite_autoindex_workspaces_1"
+      ]
+    },
+    "sessions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "agent_kind",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "cwd",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "started_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "ended_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "summary_page_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "ended_observation_count",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "actor_user",
+          "type": "TEXT",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_sessions_open_owner",
+        "idx_sessions_scope_ended",
+        "idx_sessions_started_at",
+        "idx_sessions_project",
+        "idx_sessions_recent",
+        "sqlite_autoindex_sessions_1"
+      ]
+    },
+    "observations": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "session_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "importance",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "extension",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "source_event",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "file_path",
+          "type": "TEXT",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_observations_file_path",
+        "idx_observations_extension_event",
+        "idx_observations_project_created",
+        "idx_observations_created_at",
+        "idx_observations_project",
+        "idx_observations_session",
+        "sqlite_autoindex_observations_1"
+      ]
+    },
+    "query_page_signals": {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 2
+        },
+        {
+          "name": "query_hash",
+          "type": "BLOB",
+          "primary_key": 3
+        },
+        {
+          "name": "page_id",
+          "type": "BLOB",
+          "primary_key": 4
+        },
+        {
+          "name": "query_text",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "signal_count",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "last_session",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "last_seen",
+          "type": "INTEGER",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_query_page_signals_page",
+        "sqlite_autoindex_query_page_signals_1"
+      ]
+    },
+    "auto_improve_runs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "session_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "provider",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "model",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "warnings_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "rejected_candidates_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "config_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "proposal_actor_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_auto_improve_runs_scope_session",
+        "idx_auto_improve_runs_scope_recent",
+        "sqlite_autoindex_auto_improve_runs_1"
+      ]
+    },
+    "auto_improve_scheduler_claims": {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "session_id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "claimed_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "attempts",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "last_error",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "last_failed_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_auto_improve_scheduler_claims_attempts",
+        "idx_auto_improve_scheduler_claims_scope_session",
+        "sqlite_autoindex_auto_improve_scheduler_claims_1"
+      ]
+    },
+    "auto_improve_proposals": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "run_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "operation",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "target_path",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "confidence",
+          "type": "REAL",
+          "primary_key": 0
+        },
+        {
+          "name": "rationale",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "evidence_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "body_markdown",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "body_sha256",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "artifact_path",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "artifact_sha256",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "target_latest_page_id_at_stage",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "target_body_sha256_at_stage",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "target_updated_at_at_stage",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "staged_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "decided_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "decision_reason",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "decided_by_author_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "decided_by_actor_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "applied_page_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "checkpoint",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "edit_mode",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "patch_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "expected_base_body_sha256",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "materialized_base_body_sha256",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "staged_by_actor_user",
+          "type": "TEXT",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_auto_improve_one_pending_target",
+        "idx_auto_improve_proposals_run",
+        "idx_auto_improve_proposals_scope_status_recent",
+        "sqlite_autoindex_auto_improve_proposals_1"
+      ]
+    },
+    "auto_improve_scheduler_state": {
+      "columns": [
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 2
+        },
+        {
+          "name": "watermark_ended_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "initialized_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "last_experience_run_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "sqlite_autoindex_auto_improve_scheduler_state_1"
+      ]
+    },
+    "page_embed_failures": {
+      "columns": [
+        {
+          "name": "page_id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "outcome",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "detail",
+          "type": "TEXT",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_page_embed_failures_at",
+        "sqlite_autoindex_page_embed_failures_1"
+      ]
+    },
+    "pages": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BLOB",
+          "primary_key": 1
+        },
+        {
+          "name": "workspace_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "project_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "path",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "tier",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "body_sha256",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "frontmatter_json",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "is_latest",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "supersedes",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "pinned",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "created_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "updated_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "embedding_provider",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "embedding_model",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "embedding_dim",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "last_accessed_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "access_count",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "superseded_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "author_id",
+          "type": "BLOB",
+          "primary_key": 0
+        },
+        {
+          "name": "path_search",
+          "type": "TEXT",
+          "primary_key": 0
+        },
+        {
+          "name": "expires_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "salience",
+          "type": "REAL",
+          "primary_key": 0
+        },
+        {
+          "name": "valid_from",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "valid_to",
+          "type": "INTEGER",
+          "primary_key": 0
+        },
+        {
+          "name": "compacted_at",
+          "type": "INTEGER",
+          "primary_key": 0
+        }
+      ],
+      "indexes": [
+        "idx_pages_validity",
+        "idx_pages_evicted",
+        "idx_pages_expiry",
+        "idx_pages_author",
+        "idx_pages_project_latest_updated",
+        "idx_pages_latest_updated",
+        "idx_pages_project",
+        "idx_pages_decay",
+        "idx_pages_supersedes",
+        "idx_pages_updated",
+        "idx_pages_latest_path",
+        "sqlite_autoindex_pages_1"
+      ]
+    }
+  }
+}

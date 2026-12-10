@@ -1,0 +1,7 @@
+# Security / Seguridad
+
+Lot Map is intended for local personal OpenCode installations. The optional observer uses an explicit allowlist of canonical directories and a private policy file. It is not an ACL for shared databases or remote environments, and the TUI SDK may not expose every remote indicator. Keep the feature disabled in such environments. Do not commit private policy files, `.env`, databases, session dumps, raw logs or private screenshots. The shipped fixture describes SQLite column metadata only; it does not contain database rows.
+
+The observer uses SQLite read-only mode and bounded aggregate output. It does not grant, modify or bypass server permissions; enable only when you own and are authorized to read the local store. No model calls, automatic proposal approvals, Graphify rebuilds or vault writes are performed by Lot Map. Recorded failures are not comprehensive health checks. Report vulnerabilities privately to the repository maintainer via GitHub if possible, without posting sensitive content or credentials.
+
+**ES:** Uso personal y local; no habilitar en bases compartidas ni servidores remotos. La lista privada de proyectos no es un sistema de permisos multiusuario. No publiques políticas, bases de datos, sesiones, secretos ni capturas de conversaciones. Activa el observador únicamente en almacenes propios autorizados. Reporta problemas de seguridad al mantenedor sin revelar datos sensibles.

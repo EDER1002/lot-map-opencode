@@ -1,6 +1,6 @@
 {
   "name": "lot-map-opencode",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,7 +13,8 @@
     "solid-js": ">=1.9.0"
   },
   "scripts": {
-    "test": "tsc -p tsconfig.test.json && node scripts/test-marker.cjs && node --test tests/*.test.cjs"
+    "test": "tsc -p tsconfig.test.json && node scripts/test-marker.cjs && node --test tests/*.test.cjs",
+    "test:observer": "python3 -B -m unittest discover -s tests -p test_observer.py -v"
   },
   "license": "MIT",
   "author": "EDER1002 (OpenCode adaptation)",

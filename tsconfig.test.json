@@ -1,1 +1,1 @@
-{"compilerOptions":{"target":"ES2022","module":"CommonJS","moduleResolution":"Node","strict":true,"skipLibCheck":true,"outDir":".test-build","lib":["ES2022","DOM"]},"include":["src/activity.ts","src/types.ts","src/engine/*.ts"],"exclude":["src/tui.tsx"]}
+{"compilerOptions":{"target":"ES2022","module":"CommonJS","moduleResolution":"Node","strict":true,"skipLibCheck":true,"outDir":".test-build","lib":["ES2022","DOM"]},"include":["src/activity.ts","src/types.ts","src/engine/*.ts","src/observer.ts","src/scope.ts"],"exclude":["src/tui.tsx"]}

@@ -12,6 +12,9 @@ mkdir -p -- "$config/plugins"
 stage="$(mktemp -d "$config/.lot-map-install.XXXXXX")"
 trap 'rm -rf -- "$stage"' EXIT
 cp -R -- "$root/src" "$root/package.json" "$root/tui.tsx" "$root/LICENSE" "$root/README.md" "$stage/"
+mkdir -p "$stage/docs"
+cp -- "$root/docs/INSTALL.md" "$root/docs/observer-pilot-rc3.md" "$stage/docs/"
+cp -- "$root/CHANGELOG.md" "$stage/"
 # Fail rather than replace an existing destination, even if it appeared after the check.
 mv -T --no-clobber -- "$stage" "$dest"
 if [[ -d "$stage" ]]; then echo 'Destino ocupado; no se sobrescribió.' >&2; exit 1; fi

@@ -1,0 +1,46 @@
+RC.3 laboratory results — synthetic SQLite, Node/TypeScript, Python
+v22.16.0
+Version 5.8.3
+Python 3.13.5
+
+  duration_ms: 0.696838
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 128.013242
+
+test_auto_root_nested_git (test_observer.ObserverTest.test_auto_root_nested_git) ... ok
+test_auto_root_non_git (test_observer.ObserverTest.test_auto_root_non_git) ... ok
+test_cli_auto_opt_in_and_explicit_priority (test_observer.ObserverTest.test_cli_auto_opt_in_and_explicit_priority) ... ok
+test_cli_subprocess (test_observer.ObserverTest.test_cli_subprocess) ... ok
+test_exact_scope_rejects_symlink_replacement (test_observer.ObserverTest.test_exact_scope_rejects_symlink_replacement) ... ok
+test_invalid_configuration (test_observer.ObserverTest.test_invalid_configuration) ... ok
+test_missing_database_no_creation (test_observer.ObserverTest.test_missing_database_no_creation) ... ok
+test_missing_schema (test_observer.ObserverTest.test_missing_schema) ... ok
+test_no_content_or_mutation (test_observer.ObserverTest.test_no_content_or_mutation) ... ok
+test_parked_claim_exact_match (test_observer.ObserverTest.test_parked_claim_exact_match) ... ok
+test_policy_dry_run_apply_permissions_and_disable (test_observer.ObserverTest.test_policy_dry_run_apply_permissions_and_disable) ... ok
+test_policy_rejects_unregistered_project_and_symlink (test_observer.ObserverTest.test_policy_rejects_unregistered_project_and_symlink) ... ok
+test_query_lock (test_observer.ObserverTest.test_query_lock) ... ok
+test_repeated_snapshots_no_accumulation (test_observer.ObserverTest.test_repeated_snapshots_no_accumulation) ... ok
+test_scheduler_initialized_without_experience (test_observer.ObserverTest.test_scheduler_initialized_without_experience) ... ok
+test_scope_ambiguous (test_observer.ObserverTest.test_scope_ambiguous) ... ok
+test_scope_missing (test_observer.ObserverTest.test_scope_missing) ... ok
+test_scoped_aggregates (test_observer.ObserverTest.test_scoped_aggregates) ... ok
+test_wal_committed_changes_visible (test_observer.ObserverTest.test_wal_committed_changes_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 10.065s
+
+OK
+
+TSX transpile syntax check: PASS (no target SDK type check)
+Updater: PASS dry run, conflict refusal, altered source refusal, symlink refusal, apply, restore.
+Live OpenCode SDK/session switching and scheduler: NOT VALIDATED

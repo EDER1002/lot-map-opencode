@@ -1,0 +1,361 @@
+Final v0.1.4 package — 2026-12-10
+v22.16.0
+Version 5.8.3
+Python 3.13.5
+TAP version 13
+# Subtest: tool lifecycle correlates separate V2 name and call events
+ok 1 - tool lifecycle correlates separate V2 name and call events
+  ---
+  duration_ms: 2.35759
+  type: 'test'
+  ...
+# Subtest: failed tool and duplicate events
+ok 2 - failed tool and duplicate events
+  ---
+  duration_ms: 0.372691
+  type: 'test'
+  ...
+# Subtest: duplicate late start never reopens completed tool
+ok 3 - duplicate late start never reopens completed tool
+  ---
+  duration_ms: 0.443524
+  type: 'test'
+  ...
+# Subtest: sessions isolated and family routes children from agents
+ok 4 - sessions isolated and family routes children from agents
+  ---
+  duration_ms: 0.545455
+  type: 'test'
+  ...
+# Subtest: custom MCP routing
+ok 5 - custom MCP routing
+  ---
+  duration_ms: 1.568506
+  type: 'test'
+  ...
+# Subtest: shell uses original command classifier without storing command
+ok 6 - shell uses original command classifier without storing command
+  ---
+  duration_ms: 5.394595
+  type: 'test'
+  ...
+# Subtest: privacy: no input output path error text or prompt in board
+ok 7 - privacy: no input output path error text or prompt in board
+  ---
+  duration_ms: 0.389225
+  type: 'test'
+  ...
+# Subtest: permission rejection
+ok 8 - permission rejection
+  ---
+  duration_ms: 0.230991
+  type: 'test'
+  ...
+# Subtest: execution interruption clears active calls
+ok 9 - execution interruption clears active calls
+  ---
+  duration_ms: 0.382164
+  type: 'test'
+  ...
+# Subtest: model and step lifecycle
+ok 10 - model and step lifecycle
+  ---
+  duration_ms: 0.380331
+  type: 'test'
+  ...
+# Subtest: listener envelope and malformed events
+ok 11 - listener envelope and malformed events
+  ---
+  duration_ms: 0.218382
+  type: 'test'
+  ...
+# Subtest: original braille and SVG engines render adapted board
+ok 12 - original braille and SVG engines render adapted board
+  ---
+  duration_ms: 6.636438
+  type: 'test'
+  ...
+# Subtest: bounded session count and entry retention
+ok 13 - bounded session count and entry retention
+  ---
+  duration_ms: 6.17759
+  type: 'test'
+  ...
+# Subtest: memory MCP names map to distinct providers
+ok 14 - memory MCP names map to distinct providers
+  ---
+  duration_ms: 1.039935
+  type: 'test'
+  ...
+# Subtest: direct memory commands and ordinary shell commands
+ok 15 - direct memory commands and ordinary shell commands
+  ---
+  duration_ms: 0.435262
+  type: 'test'
+  ...
+# Subtest: memory path recognition and custom roots respect boundaries
+ok 16 - memory path recognition and custom roots respect boundaries
+  ---
+  duration_ms: 0.641176
+  type: 'test'
+  ...
+# Subtest: custom MCP prefixes are bounded and retain only generic label
+ok 17 - custom MCP prefixes are bounded and retain only generic label
+  ---
+  duration_ms: 0.328014
+  type: 'test'
+  ...
+# Subtest: memory counters persist beyond recent log and aggregate child sessions
+ok 18 - memory counters persist beyond recent log and aggregate child sessions
+  ---
+  duration_ms: 4.35499
+  type: 'test'
+  ...
+# Subtest: execution remains active between model steps and settles on completion
+ok 19 - execution remains active between model steps and settles on completion
+  ---
+  duration_ms: 0.3044
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes dot and bracket memory calls
+ok 20 - Code Mode recognizes dot and bracket memory calls
+  ---
+  duration_ms: 1.123458
+  type: 'test'
+  ...
+# Subtest: qualified direct names and existing MCP prefixes remain compatible
+ok 21 - qualified direct names and existing MCP prefixes remain compatible
+  ---
+  duration_ms: 0.25757
+  type: 'test'
+  ...
+# Subtest: Code Mode ignores comments strings regexes and malformed or unrelated calls
+ok 22 - Code Mode ignores comments strings regexes and malformed or unrelated calls
+  ---
+  duration_ms: 0.408323
+  type: 'test'
+  ...
+# Subtest: Code Mode fails closed for mixed providers and categories
+ok 23 - Code Mode fails closed for mixed providers and categories
+  ---
+  duration_ms: 0.351418
+  type: 'test'
+  ...
+# Subtest: Code Mode rejects malformed non-string and oversized inputs
+ok 24 - Code Mode rejects malformed non-string and oversized inputs
+  ---
+  duration_ms: 0.283378
+  type: 'test'
+  ...
+# Subtest: Code Mode lifecycle counts once without evaluating or retaining code
+ok 25 - Code Mode lifecycle counts once without evaluating or retaining code
+  ---
+  duration_ms: 0.334123
+  type: 'test'
+  ...
+# Subtest: Code Mode custom providers retain only generic labels
+ok 26 - Code Mode custom providers retain only generic labels
+  ---
+  duration_ms: 0.201908
+  type: 'test'
+  ...
+# Subtest: Code Mode provider counters aggregate across child sessions
+ok 27 - Code Mode provider counters aggregate across child sessions
+  ---
+  duration_ms: 0.271901
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes ai-memory
+ok 28 - Code Mode recognizes ai-memory
+  ---
+  duration_ms: 1.979783
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes graphify
+ok 29 - Code Mode recognizes graphify
+  ---
+  duration_ms: 0.31194
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes obsidian
+ok 30 - Code Mode recognizes obsidian
+  ---
+  duration_ms: 0.344098
+  type: 'test'
+  ...
+# Subtest: Code Mode recognizes obsidian-general
+ok 31 - Code Mode recognizes obsidian-general
+  ---
+  duration_ms: 0.255217
+  type: 'test'
+  ...
+# Subtest: Does not classify quoted examples as memory activity
+ok 32 - Does not classify quoted examples as memory activity
+  ---
+  duration_ms: 0.248827
+  type: 'test'
+  ...
+# Subtest: Mixed memory providers retain conservative classification
+ok 33 - Mixed memory providers retain conservative classification
+  ---
+  duration_ms: 0.206465
+  type: 'test'
+  ...
+# Subtest: snapshot retains only whitelisted aggregate values
+ok 34 - snapshot retains only whitelisted aggregate values
+  ---
+  duration_ms: 1.445845
+  type: 'test'
+  ...
+# Subtest: malformed, negative, missing, oversized and unknown values fail closed
+ok 35 - malformed, negative, missing, oversized and unknown values fail closed
+  ---
+  duration_ms: 0.392009
+  type: 'test'
+  ...
+# Subtest: expected source errors are represented without text
+ok 36 - expected source errors are represented without text
+  ---
+  duration_ms: 0.510413
+  type: 'test'
+  ...
+# Subtest: disposed observer ignores in-flight result
+ok 37 - disposed observer ignores in-flight result
+  ---
+  duration_ms: 5.431269
+  type: 'test'
+  ...
+# Subtest: observer publishes success and stops without overlapping
+ok 38 - observer publishes success and stops without overlapping
+  ---
+  duration_ms: 1.292128
+  type: 'test'
+  ...
+# Subtest: observer handles read failure
+ok 39 - observer handles read failure
+  ---
+  duration_ms: 0.61
+  type: 'test'
+  ...
+# Subtest: changes only compare two successful snapshots; no historical replay or duplicate increments
+ok 40 - changes only compare two successful snapshots; no historical replay or duplicate increments
+  ---
+  duration_ms: 0.409394
+  type: 'test'
+  ...
+# Subtest: separates parked claims and transversal review from scheduler initialization
+ok 41 - separates parked claims and transversal review from scheduler initialization
+  ---
+  duration_ms: 0.257811
+  type: 'test'
+  ...
+# Subtest: project pulse is bounded, positive only, and never changes session counters or feed
+ok 42 - project pulse is bounded, positive only, and never changes session counters or feed
+  ---
+  duration_ms: 0.51451
+  type: 'test'
+  ...
+# Subtest: aggregate pulse reaches actual braille renderer and obeys reduced motion
+ok 43 - aggregate pulse reaches actual braille renderer and obeys reduced motion
+  ---
+  duration_ms: 9.127516
+  type: 'test'
+  ...
+# Subtest: persistent policy opt-in is strict and bounded
+ok 44 - persistent policy opt-in is strict and bounded
+  ---
+  duration_ms: 1.350784
+  type: 'test'
+  ...
+# Subtest: visible session uses its own exact authorized directory only
+ok 45 - visible session uses its own exact authorized directory only
+  ---
+  duration_ms: 0.385429
+  type: 'test'
+  ...
+# Subtest: a hidden or switched panel never displays previous scope
+ok 46 - a hidden or switched panel never displays previous scope
+  ---
+  duration_ms: 0.35193
+  type: 'test'
+  ...
+# Subtest: general mode never reads SQLite; switching clears state and baseline
+ok 47 - general mode never reads SQLite; switching clears state and baseline
+  ---
+  duration_ms: 4.40228
+  type: 'test'
+  ...
+# Subtest: in-flight switch drops stale completion and never overlaps
+ok 48 - in-flight switch drops stale completion and never overlaps
+  ---
+  duration_ms: 0.597722
+  type: 'test'
+  ...
+# Subtest: A B A switch discards first A result, even when returning to same scope
+ok 49 - A B A switch discards first A result, even when returning to same scope
+  ---
+  duration_ms: 1.691748
+  type: 'test'
+  ...
+# Subtest: positive changes in same scope pulse only on scheduled reads; dispose drops pending result
+ok 50 - positive changes in same scope pulse only on scheduled reads; dispose drops pending result
+  ---
+  duration_ms: 1.021548
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.018264
+test_auto_root_nested_git (test_observer.ObserverTest.test_auto_root_nested_git) ... ok
+test_auto_root_non_git (test_observer.ObserverTest.test_auto_root_non_git) ... ok
+test_cli_auto_opt_in_and_explicit_priority (test_observer.ObserverTest.test_cli_auto_opt_in_and_explicit_priority) ... ok
+test_cli_subprocess (test_observer.ObserverTest.test_cli_subprocess) ... ok
+test_exact_scope_rejects_symlink_replacement (test_observer.ObserverTest.test_exact_scope_rejects_symlink_replacement) ... ok
+test_invalid_configuration (test_observer.ObserverTest.test_invalid_configuration) ... ok
+test_missing_database_no_creation (test_observer.ObserverTest.test_missing_database_no_creation) ... ok
+test_missing_schema (test_observer.ObserverTest.test_missing_schema) ... ok
+test_no_content_or_mutation (test_observer.ObserverTest.test_no_content_or_mutation) ... ok
+test_parked_claim_exact_match (test_observer.ObserverTest.test_parked_claim_exact_match) ... ok
+test_policy_dry_run_apply_permissions_and_disable (test_observer.ObserverTest.test_policy_dry_run_apply_permissions_and_disable) ... ok
+test_policy_rejects_unregistered_project_and_symlink (test_observer.ObserverTest.test_policy_rejects_unregistered_project_and_symlink) ... ok
+test_query_lock (test_observer.ObserverTest.test_query_lock) ... ok
+test_repeated_snapshots_no_accumulation (test_observer.ObserverTest.test_repeated_snapshots_no_accumulation) ... ok
+test_scheduler_initialized_without_experience (test_observer.ObserverTest.test_scheduler_initialized_without_experience) ... ok
+test_scope_ambiguous (test_observer.ObserverTest.test_scope_ambiguous) ... ok
+test_scope_missing (test_observer.ObserverTest.test_scope_missing) ... ok
+test_scoped_aggregates (test_observer.ObserverTest.test_scoped_aggregates) ... ok
+test_wal_committed_changes_visible (test_observer.ObserverTest.test_wal_committed_changes_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 10.765s
+
+OK
+--- Final packaging smoke tests ---
+Exact RC.3 runtime verified. Dry run: nothing changed.
+After closing idle OpenCode instances, use --apply.
+Installed runtime does not match RC.3; nothing changed. See docs/INSTALL.md.
+Modified source refusal: PASS
+Unexpected runtime files; nothing changed.
+Unknown runtime refusal: PASS
+Symlinks found; manual migration required.
+Symlink refusal: PASS
+Updated to v0.1.4.
+Backup: <isolated-test-directory>/conf/opencode/.lot-map-backup-v0.1.4-rc.3.CCMZ0w/lot-map-opencode
+Upgrade and policy preservation: PASS
+Restore RC.3: PASS
+OpenCode: 2.3.0
+Instalado en <isolated-test-directory>/conf/opencode/plugins/lot-map-opencode
+Reinicia OpenCode, abre una sesión y escribe /lot-map.
+No se modificaron opencode.json(c), cli.json, MCP ni otros plugins.
+OpenCode: 2.3.0
+Ya existe <isolated-test-directory>/conf/opencode/plugins/lot-map-opencode; no se sobrescribirá.
+Fresh install and overwrite refusal: PASS
+Plugin retirado de la carpeta de descubrimiento. Copia conservada en <isolated-test-directory>/conf/opencode/lot-map-disabled-20261210-220538-4373
+Uninstall retains backup: PASS
+OpenCode used a version stub for fresh-install script testing, not a real SDK.

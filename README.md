@@ -1,182 +1,125 @@
 # Lot Map for OpenCode
 
-**A live activity map alongside your OpenCode session.**
+**Real-time activity visualization and optional, project-scoped memory observability for OpenCode v2.**
 
-![Version](https://img.shields.io/badge/version-0.1.2-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-experimental-orange)
+![Version](https://img.shields.io/badge/version-0.1.4-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Tests](https://img.shields.io/badge/tests-69%20passed-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
 
-[English](#overview) · [Español](#español)
+[English](#overview) · [Español](#español) · [Installation / Instalación](docs/INSTALL.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/EDER1002/lot-map-opencode/releases)
 
 ## Overview
 
-Lot Map for OpenCode is an independent, experimental port of [Lot Map for Claude Code](https://github.com/alexeyw/lot-map), created by [Aleksei Volodin (@alexeyw)](https://github.com/alexeyw). It adapts the original visualization engine to OpenCode v2 through a native terminal UI plugin.
+Lot Map is an independent adaptation of [Lot Map for Claude Code](https://github.com/alexeyw/lot-map) by [Aleksei Volodin (@alexeyw)](https://github.com/alexeyw). Its native terminal UI turns OpenCode events into a live Braille activity map with a compact sidebar, an expanded `/lot-map` view and an optional local AI-Memory observer.
 
-The map turns observed session events into visual activity across stations: model, memory, files, terminal, network, browser, agents, skills and hooks. A compact sidebar displays counters and recent activity; the `/lot-map` command opens the larger map. No additional MCP server or model calls are required.
+![Real OpenCode project panel](docs/screenshots/project-a.png)
 
-## OpenCode & Code Mode
+*Actual RC.3 screenshot on Arch Linux/Kitty, cropped to the plugin. Counts are a point-in-time example, not defaults. The v0.1.4 release preserves the RC.3 runtime source.*
 
-Version 0.1.2 recognizes memory-provider calls inside Code Mode execute operations, including dot and bracket notation.
+### Features
 
-- Supports Graphify, Obsidian, OpenViking, RAG and configured memory providers.
-- Multiple calls to the same provider inside one execute count as one observed memory operation.
-- Mixed providers or unrelated tool categories retain the generic fallback classification.
-- Uses bounded lexical analysis of up to 8000 UTF-16 code units.
-- Does not execute, evaluate or retain inspected code or arguments.
-- Dynamic provider names, optional chaining and some JavaScript constructs may not be recognized.
+- Animated stations for model, user, memory, files, terminal, network, browser, agents, skills and hooks; elapsed times and recent event feed.
+- Passive MCP classification, including AI-Memory, Graphify, Obsidian, OpenViking, RAG and configurable providers. Code Mode dot/bracket calls are recognized without evaluating source code. Mixed or unrecognized calls use a conservative fallback; multiple calls within a single execute do not imply separate tool events.
+- Optional aggregate SQLite reads from a local personal AI-Memory store: captured sessions, observations, summaries, query signals, review records, proposals, parked claims and other recorded failures.
+- General mode with no SQLite metrics; authorized project mode based on the visible session's exact location. Switches clear stale snapshots and pulse baselines. Project pulses never increment MCP session counters.
+- One-time private policy (0600), reduced motion, bounded activity state, protected install/update and backup. No extra MCP server, LLM requests, desktop automation or plugin telemetry.
 
-Lot Map remains a passive activity monitor. It does not install memory providers, synchronize vaults or manage their contents.
+### Quick start
 
-## Features
+Linux, OpenCode v2, Bash and GNU utilities; Node.js is needed for testing/uninstall, Python 3 with SQLite for the optional observer. Tested on Arch Linux/Kitty; other platforms and remote or shared stores are not certified.
 
-- Braille activity map with pulses, recent routes and station counters.
-- Tool lifecycle tracking, elapsed times, errors and permission events when exposed by OpenCode.
-- Compact sidebar and expanded map; reduced-motion option.
-- Session isolation and optional aggregation of exposed child sessions.
-- Name-based routing for tools such as Firefox Playwright, Scrapling, Omni Swarm, Graphify, OpenViking, Sec Analyzer, Neon, Hardware Bridge and VSCode Runner.
-- Local, bounded, in-memory activity state; no plugin telemetry or activity-log files.
-
-## Installation
-
-Requirements: OpenCode v2 on Linux, Bash and standard GNU utilities. The uninstall script also requires Node.js. The initial manual smoke test was performed on Arch Linux with Kitty; other environments have not been verified.
-
-Download or clone this repository, enter its root directory and run:
+Download and verify the ZIP from Releases (run `sha256sum -c lot-map-opencode-v0.1.4.zip.sha256` next to the ZIP), extract and enter its directory, then:
 
 ```bash
 bash install.sh
 ```
 
-The installer copies the plugin to `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/plugins/lot-map-opencode`. It refuses to overwrite an existing installation and does not edit `opencode.jsonc`, `cli.json` or other plugins.
+Restart idle OpenCode instances, open a conversation and type `/lot-map`. Existing installations are never overwritten by the installer. For RC.3, run `bash update-local.sh` first, then `bash update-local.sh --apply` after closing idle instances. For earlier versions, see [migration and rollback](docs/INSTALL.md).
 
-Restart OpenCode when it is safe to do so, open a conversation and enter:
+### Enable persistent project metrics (optional)
 
-```text
-/lot-map
+Run from the extracted source directory. Replace example paths with your own registered, canonical project roots. Only list projects you explicitly authorize:
+
+```bash
+python3 -I -B scripts/configure-observer.py --workspace default \
+  --project /absolute/path/to/project-a \
+  --project /absolute/path/to/project-b
 ```
 
-The map observes new events after loading; it does not reconstruct earlier activity. The compact summary is visible when the host sidebar is shown. On builds without the panel API, the plugin attempts to use a dialog instead.
+If validation succeeds, repeat with `--apply`. Launch OpenCode normally thereafter. The file `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/lot-map-memory.json` remains private and outside the repository. Use `--replace --apply` with the complete approved list to change it; `--disable --apply` to remove it. Restart idle instances after changes. No exports are required. See [installation guide](docs/INSTALL.md) for details.
 
-If automatic local discovery does not work, check OpenCode's plugin-loading errors first. As an alternative, move the plugin directory outside `plugins` and add its absolute path as one entry in the existing `plugins` list in the TUI configuration (`cli.json`). Preserve all existing entries and do not register the same plugin twice. Configuration APIs may vary by OpenCode build.
+| General mode | Another authorized project |
+| --- | --- |
+| ![General mode](docs/screenshots/general-mode.png) | ![Independent project metrics](docs/screenshots/project-b.png) |
 
-## Local update v0.1.1
+*Actual RC.3 panel crops, captured in separate local OpenCode contexts. The two projects' counters were checked independently.*
 
-See [changes and limitations](CHANGELOG-v0.1.1.md). New memory classification is passive; no memory service is installed or connected. Optional `memoryPaths` accepts absolute knowledge roots and `memoryToolPrefixes` accepts MCP/tool prefixes. For example, `"memoryPaths": ["/home/example/notes"], "memoryToolPrefixes": ["my-vault"]` inside plugin options. Custom roots and prefixes are displayed as generic custom memory. The local update script is for a recognized v0.1.0 installation and creates a backup outside plugin discovery.
+### Architecture & privacy
 
-## Configuration
+```mermaid
+flowchart TD
+  OC[OpenCode v2 events] --> A[Bounded activity / classifier]
+  A --> V[Lot Map Braille UI]
+  R[Visible session location] --> P{Exact private allowlist match?}
+  P -->|No| G[General mode: no SQLite metrics]
+  P -->|Yes| S[Read-only SQLite aggregates]
+  S --> C[Scoped observer / stale result rejection]
+  C --> V
+  G --> V
+```
 
-For explicit plugin registration, the following is an example of an individual entry, not a complete `cli.json`:
+The event path retains generic labels, correlation/model identifiers, timestamps and counters, not prompts, inspected code, commands, arguments, output, error text or file paths. The observer separately processes local directory paths and reads aggregate metadata, including exact matching of a known maintenance message; it does not display raw error messages, notes or conversation content. It neither installs nor manages the memory providers, invokes a reviewer, changes scheduler settings, approves proposals or writes to the memory database. Project metrics are aggregate, **not per-conversation statistics**. The local policy is an allowlist, not a multi-user authorization system. See [security](SECURITY.md).
+
+### Validation
+
+69 automated tests (50 TypeScript, 19 Python/SQLite) passed on RC.3 in the laboratory and on the user's Arch Linux system. The final package repeats the automated suite. Real RC.3 smoke tests confirmed normal launch, a general chat without SQLite metrics, and separately opened authorized projects with distinct aggregate counters. The RC.2 pulse was observed by the tester and the renderer is covered by automated tests. [Validation details and limitations](docs/VALIDATION.md).
+
+**Not yet verified in the live SDK:** switching between two authorized projects within the same OpenCode instance, a fresh natural six-hour scheduler review, and broad SDK/platform/performance compatibility. The tests do not typecheck the full target TUI SDK. Missing or unauthorized locations fall back to general mode. The scheduler initialized indicator is historical, not proof of active scheduled review or LLM health. The project does not offer automatic Graphify rebuilds or Obsidian vault monitoring.
+
+Run tests with Node.js 22+ and TypeScript available on PATH:
+
+```bash
+npx --yes --package=typescript@5.9.3 tsc -p tsconfig.test.json
+node scripts/test-marker.cjs
+node --test tests/*.test.cjs
+npm run test:observer
+```
+
+### Configuration and removal
+
+The optional explicit registration example (an entry, not a whole `cli.json`):
 
 ```json
-{
-  "package": "/absolute/path/to/lot-map-opencode",
-  "options": {
-    "language": "es",
-    "sidebar": true,
-    "motion": "full",
-    "rows": 7,
-    "includeSubagents": true,
-    "theme": "dark"
-  }
-}
+{"package":"/absolute/path/to/lot-map-opencode","options":{"language":"es","sidebar":true,"motion":"full","rows":7,"includeSubagents":true,"theme":"dark"}}
 ```
 
-| Option | Description |
-| --- | --- |
-| `sidebar: false` | Disable the compact persistent summary while keeping `/lot-map`. |
-| `motion: "reduced"` | Reduce animation. The view stops scheduling frames when idle. |
-| `includeSubagents: false` | Restrict activity to the current session. |
-| `rows` | Recent activity rows, clamped to 3–12. |
-| `language` | Select a supported language from the original engine; some new labels remain Spanish. |
-| `theme` | Select the engine's visual theme. |
-
-The expanded map uses Braille graphics with at least 50 usable columns; narrow views fall back to text.
-
-## Privacy and scope
-
-The plugin receives OpenCode session events, ignores streamed text/reasoning deltas and does not retain prompts, tool arguments, command strings, paths, output or error text. Shell commands are briefly inspected for classification. It retains correlation and model identifiers, generic activity labels, timestamps, states and counters, with bounded retention (64 sessions, up to 80 active and 80 completed entries per session). It does not send telemetry, write activity logs or control the desktop, keyboard or other windows.
-
-Only activity exposed by OpenCode can be observed. Tool names provide approximate classification; internal MCP operations and individual swarm workers are not automatically visible.
-
-## Validation and limitations
-
-**Experimental release — v0.1.0.**
-
-- 13 automated tests passed in the build environment, covering synthetic event handling, routing, isolation, privacy, retention and engine rendering. See [test results](docs/test-results.txt).
-- A subsequent manual smoke test in a real OpenCode session on Arch Linux/Kitty confirmed plugin loading, `/lot-map`, the sidebar, expanded Braille map, model/file/terminal counters and recorded durations.
-- Live animation quality, individual MCP/subagent visibility, performance under sustained load and cross-platform compatibility still require validation. No full SDK typecheck or broad version-compatibility certification has been performed.
-- Kitty image rendering, desktop GUI, historical replay, per-station token costs and internal swarm-worker visualization are not implemented in this port.
-
-To run the synthetic tests, use Node.js 22+ and TypeScript (`tsc`) available on your PATH:
-
-```bash
-npm test
-```
-
-The image in [docs/original-braille.png](docs/original-braille.png) is an illustration from the upstream project, not a screenshot of this port. No private OpenCode conversations or personal workspace screenshots are included.
-
-## Uninstall
-
-From the repository root:
-
-```bash
-bash uninstall.sh
-```
-
-The script moves a recognized local installation out of the discovery directory and preserves a backup. If you registered the plugin manually, remove only its own registration instead. Restart OpenCode when your ongoing work permits.
-
-## Credits and invitation
-
-The original concept, drawing engine and command-classification work come from **Aleksei Volodin ([@alexeyw](https://github.com/alexeyw))** and the [original Lot Map for Claude Code project](https://github.com/alexeyw/lot-map). This port is based on upstream commit [`66e4dc8`](https://github.com/alexeyw/lot-map/commit/66e4dc8fc67b1480bdaa690679e5fe845bd689d0).
-
-Thank you, Aleksei, for making Lot Map available under the MIT license. You are warmly invited to try this OpenCode adaptation, share feedback, and contribute if you are interested. Contributions and suggestions from the wider community are also welcome through issues and pull requests.
-
-This is an independent adaptation, not an official release of the upstream project. No endorsement, affiliation or participation by the original author is implied.
-
-OpenCode integration references: [plugin API](https://opencode.ai/docs/build/plugins/cli/), [CLI plugins](https://opencode.ai/docs/cli/plugins/) and [API](https://opencode.ai/docs/api).
-
-## License
-
-[MIT](LICENSE). The original copyright and license notice are preserved in full. The adaptation is distributed under the same terms. No ownership of the upstream work is claimed.
-
----
+`sidebar:false` hides the compact summary; `motion:"reduced"` reduces animation; `includeSubagents:false` limits activity to the visible session; `rows` is clamped to 3–12. `memoryPaths` and `memoryToolPrefixes` configure custom memory classification. Language and theme depend on the engine; some new observer labels remain in Spanish. The expanded Braille renderer requires enough columns. Do not register the same plugin twice. To remove a local installation, use `bash uninstall.sh` (moves it outside discovery); to remove observer policy separately, use the configurator's disable option.
 
 ## Español
 
-Lot Map for OpenCode es una adaptación independiente y experimental de [Lot Map for Claude Code](https://github.com/alexeyw/lot-map), creado por Aleksei Volodin. Permite visualizar la actividad de OpenCode en la terminal mediante un mapa braille y un resumen lateral, sin añadir otro servidor MCP ni solicitar llamadas adicionales al modelo.
+**Lot Map es un plugin nativo para OpenCode v2 que visualiza en tiempo real la actividad de modelos, herramientas MCP, agentes, skills, archivos, terminal, red y hooks.** Conserva el motor Braille original y añade un observador opcional de metadatos de AI-Memory.
 
-### Instalación y uso
+### Novedades v0.1.4
 
-Descarga o clona el repositorio, entra en su carpeta y ejecuta:
+- Modo general sin métricas SQLite y modo proyecto con alcance exacto autorizado.
+- Política persistente privada (0600); después de configurarla una vez, se inicia OpenCode de forma normal.
+- Lectura SQLite local de solo lectura: sesiones, observaciones, resúmenes, señales de consulta, revisiones, propuestas y registros de mantenimiento.
+- Pulsos visuales de cambios agregados independientes de los contadores MCP. Los cambios de sesión descartan resultados anteriores y no generan pulsos por la primera lectura.
+- Clasificación de AI-Memory, Graphify, Obsidian y otros proveedores sin ejecutar ni conservar el código inspeccionado.
+- Diferencia entre claims apartados por mantenimiento y otros fallos registrados; diferencia entre inicialización del scheduler y revisión transversal.
 
-```bash
-bash install.sh
-```
+### Instalación y configuración
 
-El instalador no sobrescribe instalaciones existentes ni modifica `opencode.jsonc`, `cli.json` u otros plugins. Reinicia OpenCode cuando no tengas tareas activas, abre una sesión y escribe `/lot-map`. El resumen compacto aparece en la barra lateral si OpenCode la muestra.
+Descarga el ZIP y su SHA-256 desde Releases, verifica el archivo, extráelo y ejecuta `bash install.sh`. Reinicia OpenCode cuando no tenga tareas activas y escribe `/lot-map`. El instalador no sobrescribe una instalación existente. Si tienes RC.3, usa `bash update-local.sh` (simulación) y después `bash update-local.sh --apply` con OpenCode inactivo. Para otras versiones y rollback consulta [la guía bilingüe](docs/INSTALL.md).
 
-Para ocultar el resumen de forma persistente, utiliza `sidebar: false` en la configuración explícita del plugin; consulta el ejemplo en [Configuration](#configuration). Para retirar el plugin, ejecuta `bash uninstall.sh` desde el proyecto. Si lo registraste manualmente, retira únicamente esa entrada.
+Para activar el observador, ejecuta el configurador del apartado en inglés con las rutas absolutas de tus proyectos registrados. Primero sin `--apply`; luego con `--apply`. No se modifican `opencode.jsonc`, `cli.json`, hooks, servicios MCP ni el scheduler. Para quitar la política usa `--disable --apply`. Para retirar el plugin, `bash uninstall.sh` conserva una copia.
 
-### Estado y privacidad
+### Seguridad y validación
 
-La versión 0.1.0 superó 13 pruebas automatizadas y una comprobación manual en Arch Linux con Kitty: carga del plugin, comando, paneles y registro de actividad del modelo, archivos y terminal. Las animaciones bajo carga, la detección individual de agentes y MCP, el rendimiento y la compatibilidad con otros entornos todavía requieren pruebas.
+El observador solo es compatible con instalaciones personales locales. Si no puede identificar una ruta exacta autorizada, se mantienen las animaciones normales, sin cifras de otros proyectos. La clasificación de eventos no guarda prompts, argumentos, salidas ni código inspeccionado. La política y las bases de datos nunca deben subirse a GitHub. El observador no ejecuta aprendizaje automático ni aprueba propuestas.
 
-La actividad se conserva de forma limitada en memoria. No se guardan prompts, argumentos, comandos, rutas, salidas ni textos de error; no hay telemetría ni control del escritorio. Solo se observa lo que OpenCode expone a través de sus eventos.
+Se aprobaron 69 pruebas de RC.3 en laboratorio y en Arch Linux. Se confirmó el modo general y dos proyectos autorizados abiertos por separado; no se ha confirmado el cambio real entre ambos dentro de una misma instancia ni una nueva revisión natural del scheduler. La v0.1.4 mantiene el código de ejecución de RC.3; los cambios finales son de empaquetado, documentación y actualización. Sigue siendo una adaptación experimental, no una certificación de todos los SDK o sistemas operativos. Consulta [validación](docs/VALIDATION.md) y [seguridad](SECURITY.md).
 
-### Agradecimientos
+## Credits / Créditos
 
-Gracias a [@alexeyw](https://github.com/alexeyw) por crear el proyecto original y compartirlo bajo MIT. Tanto él como la comunidad están invitados a probar la adaptación, aportar ideas y contribuir mediante issues y pull requests. No se presupone su participación ni su respaldo oficial.
+Original concept, drawing engine and command classification: **Aleksei Volodin ([@alexeyw](https://github.com/alexeyw))**, [Lot Map for Claude Code](https://github.com/alexeyw/lot-map), upstream commit [`66e4dc8`](https://github.com/alexeyw/lot-map/commit/66e4dc8fc67b1480bdaa690679e5fe845bd689d0). OpenCode adaptation: **EDER1002**. Contributions, issues and feedback are welcome. Independent adaptation; no affiliation or endorsement is implied.
 
-Se conserva íntegramente la [licencia MIT original](LICENSE).
-
-
-## Memory provider compatibility (v0.1.3)
-
-Lot Map recognizes ai-memory, Graphify and Obsidian activity
-through supported Code Mode call patterns.
-
-- Correct classification of the ai-memory namespace.
-- Compatibility with Obsidian and obsidian-general namespaces.
-- Conservative handling of mixed-provider execution.
-- No evaluation of Code Mode source for classification.
-- Regression tests for supported memory providers and false positives.
-
-Lot Map visualizes memory activity. It does not install memory
-servers, store their knowledge or force models to consult them.
+The original [MIT license](LICENSE) and copyright notices are preserved. Se conserva la licencia MIT original y sus avisos de autoría.
